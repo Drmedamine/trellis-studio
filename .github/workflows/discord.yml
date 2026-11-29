@@ -1,0 +1,56 @@
+# Annonce les nouveautés dans #annonces du Discord « 3D Print Maroc », par le webhook « Nouveautés 3ddeal ».
+# - envoi sur main : nouvel article de blog, nouvelle application du portail ;
+# - demande de fusion fusionnée avec l'étiquette « annonce » : « Mise à jour de <application> » ;
+# - « Run workflow » à la main : annonce libre.
+# Le webhook est le secret DISCORD_WEBHOOK_NOUVEAUTES ; sans lui, rien ne part.
+name: Discord
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/discord.yml']
+  pull_request:
+    types: [closed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      titre:
+        description: "Titre de l'annonce"
+        required: true
+      texte:
+        description: "Texte"
+        required: false
+      lien:
+        description: "Lien"
+        required: false
+
+jobs:
+  annoncer:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.merged && contains(github.event.pull_request.labels.*.name, 'annonce'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/discord-nouveautes.mjs
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_NOUVEAUTES }}
+          ROLE: "1576393108852056215"
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          SITE: https://trellis.3ddeal.com
+          BLOG: ""
+          NAV: ""
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.merge_commit_sha }}
+          APPS: |
+            |Trellis Studio|https://trellis.3ddeal.com
+          MANUAL_TITLE: ${{ inputs.titre }}
+          MANUAL_TEXT: ${{ inputs.texte }}
+          MANUAL_URL: ${{ inputs.lien }}
