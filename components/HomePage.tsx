@@ -14,13 +14,13 @@ export function HomePage({ lang }: { lang: Lang | null }) {
   return (
     <LangProvider lang={lang}>
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
-      <header className="mb-8 flex items-start justify-between gap-4">
-        <div>
+      <header className="mb-8 flex flex-col-reverse gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Trellis Studio</h1>
           <Lede />
         </div>
         {/* Clair ou sombre, et les autres applications 3ddeal (https://3ddeal.com/nav.js). */}
-        <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+        <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 self-end sm:self-auto">
           <LangSwitch />
           <ThemeToggle />
           <span data-3ddeal-nav="" />

@@ -6,20 +6,59 @@
 
 :root {
   color-scheme: dark;
+  /* La palette de 3ddeal (portail, Ismi, Lumo, Tiroirs) : fonds bruns chauds, accent cuivre.
+     Les classes zinc et violet du site gardent leur nom ; seules leurs couleurs changent. */
+  --color-zinc-50: #f6efe5;
+  --color-zinc-100: #efe6da;
+  --color-zinc-200: #e4d9cb;
+  --color-zinc-300: #d6cabb;
+  --color-zinc-400: #c2b4a2;
+  --color-zinc-500: #a89582;
+  --color-zinc-600: #7a6858;
+  --color-zinc-700: #4d3e31;
+  --color-zinc-800: #3a2e24;
+  --color-zinc-900: #2a2119;
+  --color-zinc-950: #1b1511;
+  --color-violet-50: #fbf3e8;
+  --color-violet-100: #f3e2cb;
+  --color-violet-200: #ecc89f;
+  --color-violet-300: #e3b886;
+  --color-violet-400: #d4a574;
+  --color-violet-500: #8f5f33;
+  --color-violet-600: #7d532c;
+  --color-violet-700: #8a5c36;
+  --color-violet-800: #6b4629;
+  --color-violet-900: #3d2b1c;
+  --color-violet-950: #2e2116;
 }
 
-/* Thème clair : le même dessin, les gammes de gris (et d'ambre, de rouge, de vert) retournées. Le site est pensé en sombre ;
-   en clair, ce qui était zinc-950 devient zinc-50, et ainsi de suite. Il suit le système, ou le choix fait sur n'importe
-   quel site 3ddeal (cookie dd_theme, posé avant la première peinture par le script de app/layout.tsx). */
+/* Thème clair : la même gamme retournée (zinc-950 devient le fond beige). Il suit le système, ou le choix fait sur
+   n'importe quel site 3ddeal (cookie dd_theme, posé avant la première peinture par le script de app/layout.tsx). */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
   color-scheme: light;
-  --color-zinc-50: oklch(14.1% 0.005 285.823); --color-zinc-950: oklch(98.5% 0 none);
-  --color-zinc-100: oklch(21% 0.006 285.885); --color-zinc-900: oklch(96.7% 0.001 286.375);
-  --color-zinc-200: oklch(27.4% 0.006 286.033); --color-zinc-800: oklch(92% 0.004 286.32);
-  --color-zinc-300: oklch(37% 0.013 285.805); --color-zinc-700: oklch(87.1% 0.006 286.286);
-  --color-zinc-400: oklch(44.2% 0.017 285.786); --color-zinc-600: oklch(70.5% 0.015 286.067);
-  --color-zinc-500: oklch(49% 0.016 285.9); /* le gris moyen ne se retourne pas : on le fonce pour tenir 4,5:1 sur le fond clair */
+  --color-zinc-50: #1c1814;
+  --color-zinc-100: #2a221c;
+  --color-zinc-200: #3a3028;
+  --color-zinc-300: #4a3e34;
+  --color-zinc-400: #5c4f44;
+  --color-zinc-500: #6b5c4f;
+  --color-zinc-600: #b3a390;
+  --color-zinc-700: #d3c6b4;
+  --color-zinc-800: #e4dacb;
+  --color-zinc-900: #f7f1e8;
+  --color-zinc-950: #ede4d8;
+  --color-violet-50: #4a301c;
+  --color-violet-100: #5e3e24;
+  --color-violet-200: #6b4629;
+  --color-violet-300: #7d532c;
+  --color-violet-400: #a07040;
+  --color-violet-500: #8f5f33;
+  --color-violet-600: #7d532c;
+  --color-violet-700: #b98049;
+  --color-violet-800: #dcc4a6;
+  --color-violet-900: #ecdcc6;
+  --color-violet-950: #f3e8da;
   --color-amber-50: oklch(27.9% 0.077 45.635); --color-amber-950: oklch(98.7% 0.022 95.277);
   --color-amber-100: oklch(41.4% 0.112 45.904); --color-amber-900: oklch(96.2% 0.059 95.617);
   --color-amber-200: oklch(47.3% 0.137 46.201); --color-amber-800: oklch(92.4% 0.12 95.746);
@@ -34,19 +73,32 @@
   --color-emerald-200: oklch(43.2% 0.095 166.913); --color-emerald-800: oklch(90.5% 0.093 164.15);
   --color-emerald-300: oklch(50.8% 0.118 165.612); --color-emerald-700: oklch(84.5% 0.143 164.978);
   --color-emerald-400: oklch(59.6% 0.145 163.225); --color-emerald-600: oklch(76.5% 0.177 163.223);
-  --color-violet-50: oklch(28.3% 0.141 291.089); --color-violet-950: oklch(96.9% 0.016 293.756);
-  --color-violet-100: oklch(38% 0.189 293.745); --color-violet-900: oklch(94.3% 0.029 294.588);
-  --color-violet-200: oklch(43.2% 0.232 292.759); --color-violet-800: oklch(89.4% 0.057 293.283);
   }
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-zinc-50: oklch(14.1% 0.005 285.823); --color-zinc-950: oklch(98.5% 0 none);
-  --color-zinc-100: oklch(21% 0.006 285.885); --color-zinc-900: oklch(96.7% 0.001 286.375);
-  --color-zinc-200: oklch(27.4% 0.006 286.033); --color-zinc-800: oklch(92% 0.004 286.32);
-  --color-zinc-300: oklch(37% 0.013 285.805); --color-zinc-700: oklch(87.1% 0.006 286.286);
-  --color-zinc-400: oklch(44.2% 0.017 285.786); --color-zinc-600: oklch(70.5% 0.015 286.067);
-  --color-zinc-500: oklch(49% 0.016 285.9); /* le gris moyen ne se retourne pas : on le fonce pour tenir 4,5:1 sur le fond clair */
+  --color-zinc-50: #1c1814;
+  --color-zinc-100: #2a221c;
+  --color-zinc-200: #3a3028;
+  --color-zinc-300: #4a3e34;
+  --color-zinc-400: #5c4f44;
+  --color-zinc-500: #6b5c4f;
+  --color-zinc-600: #b3a390;
+  --color-zinc-700: #d3c6b4;
+  --color-zinc-800: #e4dacb;
+  --color-zinc-900: #f7f1e8;
+  --color-zinc-950: #ede4d8;
+  --color-violet-50: #4a301c;
+  --color-violet-100: #5e3e24;
+  --color-violet-200: #6b4629;
+  --color-violet-300: #7d532c;
+  --color-violet-400: #a07040;
+  --color-violet-500: #8f5f33;
+  --color-violet-600: #7d532c;
+  --color-violet-700: #b98049;
+  --color-violet-800: #dcc4a6;
+  --color-violet-900: #ecdcc6;
+  --color-violet-950: #f3e8da;
   --color-amber-50: oklch(27.9% 0.077 45.635); --color-amber-950: oklch(98.7% 0.022 95.277);
   --color-amber-100: oklch(41.4% 0.112 45.904); --color-amber-900: oklch(96.2% 0.059 95.617);
   --color-amber-200: oklch(47.3% 0.137 46.201); --color-amber-800: oklch(92.4% 0.12 95.746);
@@ -61,9 +113,6 @@
   --color-emerald-200: oklch(43.2% 0.095 166.913); --color-emerald-800: oklch(90.5% 0.093 164.15);
   --color-emerald-300: oklch(50.8% 0.118 165.612); --color-emerald-700: oklch(84.5% 0.143 164.978);
   --color-emerald-400: oklch(59.6% 0.145 163.225); --color-emerald-600: oklch(76.5% 0.177 163.223);
-  --color-violet-50: oklch(28.3% 0.141 291.089); --color-violet-950: oklch(96.9% 0.016 293.756);
-  --color-violet-100: oklch(38% 0.189 293.745); --color-violet-900: oklch(94.3% 0.029 294.588);
-  --color-violet-200: oklch(43.2% 0.232 292.759); --color-violet-800: oklch(89.4% 0.057 293.283);
 }
 
 body {
@@ -73,6 +122,11 @@ body {
 }
 
 @layer components {
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"] {
+    accent-color: var(--color-violet-500);
+  }
   select,
   input[type="number"],
   input[type="password"] {
