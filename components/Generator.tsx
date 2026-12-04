@@ -456,8 +456,9 @@ export default function Generator({ accessState, configured }: { accessState: Ac
     <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
       <section className="flex flex-col gap-5 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
         {!configured && (
-          <p className="rounded-lg border border-amber-700 bg-amber-950/50 p-3 text-sm text-amber-200">
-            <Rich text={tr("Génération en ligne désactivée : pas de clé fal.ai (<c>FAL_KEY</c>) sur le serveur. Vous pouvez toujours déposer ici un fichier <c>.glb</c> généré sur votre PC (voir <c>docs/generer-sur-mon-pc.md</c>) pour en faire un buste imprimable, sans rien payer.")} />
+          <p className="flex gap-2 rounded-lg border border-zinc-700 bg-zinc-950/60 p-3 text-sm text-zinc-300">
+            <span aria-hidden="true" className="text-violet-400">ⓘ</span>
+            <span><Rich text={tr("Gratuit : déposez ici un modèle <c>.glb</c> (généré sur votre PC avec TRELLIS, ou déjà téléchargé) et Trellis Studio en fait un buste prêt à imprimer. La génération en ligne depuis une photo n'est pas ouverte pour le moment.")} /></span>
           </p>
         )}
         {blocked && (
