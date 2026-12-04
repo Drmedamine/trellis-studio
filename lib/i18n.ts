@@ -301,6 +301,7 @@ export const DICT: Record<string, [string, string]> = {
   "Recalculer": ["Recompute", "إعادة الحساب"],
   "Préparer le buste": ["Prepare the bust", "تحضير التمثال النصفي"],
   "Télécharger le STL du buste": ["Download the bust STL", "تنزيل ملف STL للتمثال النصفي"],
+  "Une copie de ce modèle (sans votre photo) est gardée par 3ddeal, pour vous le retrouver en cas de perte.": ["A copy of this model (without your photo) is kept by 3ddeal, so it can be recovered if you lose it.", "تحتفظ 3ddeal بنسخة من هذا النموذج (دون صورتك) لاستعادته إن ضاع منك."],
   "Voir le buste": ["Show the bust", "عرض التمثال النصفي"],
   "✓ Volume fermé, prêt pour le slicer : {0} mm, {1} cm³ en plein, {2}k triangles, finesse {3} mm": [
     "✓ Closed volume, ready for the slicer: {0} mm, {1} cm³ solid, {2}k triangles, detail {3} mm",
