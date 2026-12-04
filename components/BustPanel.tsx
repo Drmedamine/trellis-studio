@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 // Types seuls : le module (et three avec lui) n'est chargé qu'à l'ouverture du panneau.
 import type * as Bust from "@/lib/bust/client";
 import NumberField, { type NumberFieldHandle } from "./NumberField";
+import { backupModel } from "@/lib/backup";
 import { locale, tr, useLang } from "@/lib/i18n";
 
 const FINESSES = [
@@ -169,6 +170,7 @@ export default function BustPanel({
 
   function download() {
     if (!shown) return;
+    backupModel(`${name}-buste-${Math.round(shown.settings.heightMm)}mm`, glbUrl);
     const url = URL.createObjectURL(shown.stl);
     const a = document.createElement("a");
     a.href = url;
@@ -282,6 +284,9 @@ export default function BustPanel({
                   >
                     {tr("Télécharger le STL du buste")}
                   </button>
+                  {!glbUrl.startsWith("blob:") && (
+                    <p className="w-full text-xs text-zinc-500">{tr("Une copie de ce modèle (sans votre photo) est gardée par 3ddeal, pour vous le retrouver en cas de perte.")}</p>
+                  )}
                   <label className="flex items-center gap-2 text-zinc-400">
                     <input type="checkbox" checked={showBust} onChange={(e) => setShowBust(e.target.checked)} />
                     {tr("Voir le buste")}

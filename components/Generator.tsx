@@ -24,6 +24,7 @@ import {
 } from "@/lib/image";
 import NumberField, { type NumberFieldHandle } from "./NumberField";
 import Rich from "./Rich";
+import { backupModel } from "@/lib/backup";
 import { locale, tr, useLang } from "@/lib/i18n";
 import {
   accessHeaders,
@@ -387,6 +388,7 @@ export default function Generator({ accessState, configured }: { accessState: Ac
     try {
       const { glbToStl, downloadBlob } = await import("@/lib/stl");
       downloadBlob(await glbToStl(result.glbUrl, height), `${baseName(result)}.stl`);
+      backupModel(baseName(result), result.glbUrl);
     } catch (error) {
       // À part de la phase : un échec d'export ne doit pas interrompre un suivi en cours.
       setExportError(tr("Export STL impossible : {0}", error instanceof Error ? tr(error.message) : String(error)));
@@ -724,6 +726,7 @@ export default function Generator({ accessState, configured }: { accessState: Ac
               <a
                 href={result.glbUrl}
                 download
+                onClick={() => backupModel(baseName(result), result.glbUrl)}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-lg bg-zinc-100 px-3 py-2 font-medium text-zinc-900 hover:bg-zinc-50"
@@ -752,6 +755,7 @@ export default function Generator({ accessState, configured }: { accessState: Ac
               {exporting ? tr("Conversion…") : tr("Télécharger STL brut")}
             </button>
             {exportError && <p className="w-full text-red-400">✗ {exportError}</p>}
+            {!local && <p className="w-full text-xs text-zinc-500">{tr("Une copie de ce modèle (sans votre photo) est gardée par 3ddeal, pour vous le retrouver en cas de perte.")}</p>}
           </div>
         )}
         {result && !local && (
