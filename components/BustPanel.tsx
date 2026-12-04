@@ -385,7 +385,7 @@ function Silhouette({ raw, cut }: { raw: Bust.RawMesh; cut: number }) {
       ctx.fillStyle = py > cutY ? "rgba(113,113,122,0.35)" : "rgba(196,181,253,0.55)";
       ctx.fillRect(px, py, 1.2, 1.2);
     }
-    ctx.strokeStyle = "#a78bfa";
+    ctx.strokeStyle = "#d4a574";
     ctx.setLineDash([5, 4]);
     ctx.lineWidth = 2;
     ctx.beginPath();

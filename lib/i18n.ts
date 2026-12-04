@@ -137,10 +137,10 @@ export const DICT: Record<string, [string, string]> = {
       "Remove this model from the history? Its link will be forgotten here. If you haven't downloaded the GLB, you'll have to pay for a new generation.",
       "إزالة هذا المجسم من السجل؟ سيُنسى رابطه هنا. إن لم تنزّل ملف GLB فسيلزمك دفع ثمن توليد جديد.",
     ],
-  "Génération en ligne désactivée : pas de clé fal.ai (<c>FAL_KEY</c>) sur le serveur. Vous pouvez toujours déposer ici un fichier <c>.glb</c> généré sur votre PC (voir <c>docs/generer-sur-mon-pc.md</c>) pour en faire un buste imprimable, sans rien payer.":
+  "Gratuit : déposez ici un modèle <c>.glb</c> (généré sur votre PC avec TRELLIS, ou déjà téléchargé) et Trellis Studio en fait un buste prêt à imprimer. La génération en ligne depuis une photo n'est pas ouverte pour le moment.":
     [
-      "Online generation disabled: no fal.ai key (<c>FAL_KEY</c>) on the server. You can still drop a <c>.glb</c> file generated on your PC here (see <c>docs/generer-sur-mon-pc.md</c>) to turn it into a printable bust, free of charge.",
-      "التوليد عبر الإنترنت معطّل: لا يوجد مفتاح fal.ai (<c>FAL_KEY</c>) على الخادم. ما زال بإمكانك وضع ملف <c>.glb</c> مولَّد على حاسوبك هنا (راجع <c>docs/generer-sur-mon-pc.md</c>) لتحويله إلى تمثال نصفي قابل للطباعة، مجانًا.",
+      "Free: drop a <c>.glb</c> model here (generated on your PC with TRELLIS, or downloaded earlier) and Trellis Studio turns it into a print-ready bust. Online generation from a photo is not open for now.",
+      "مجانًا: ضع هنا نموذج <c>.glb</c> (مولَّد على حاسوبك باستخدام TRELLIS، أو نزّلته من قبل) وسيحوّله Trellis Studio إلى تمثال نصفي جاهز للطباعة. التوليد عبر الإنترنت من صورة غير متاح حاليًا.",
     ],
   "Génération désactivée : la variable <c>ACCESS_CODE</c> n'est pas définie sur le serveur. Sans elle, n'importe qui trouvant l'adresse pourrait générer à vos frais. Ajoutez-la dans Vercel (Settings → Environment Variables), puis redéployez.":
     [
