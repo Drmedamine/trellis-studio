@@ -1,5 +1,6 @@
 "use client";
 
+import { FooterSlot } from "@/components/NavSlots";
 import { tr, useLang } from "@/lib/i18n";
 
 /** Ce que fait le site, dans la langue choisie. */
@@ -15,7 +16,7 @@ export function Credits() {
   return (
     <footer className="mt-12 text-xs text-zinc-500">
       {/* Le pied de page commun aux sites 3ddeal (posé par https://3ddeal.com/nav.js). */}
-      <div data-3ddeal-footer="" className="mb-3 border-t border-zinc-800" />
+      <FooterSlot className="mb-3 border-t border-zinc-800" />
       {avant}
       <a className="underline" href="https://github.com/microsoft/TRELLIS.2" target="_blank" rel="noreferrer">
         TRELLIS.2

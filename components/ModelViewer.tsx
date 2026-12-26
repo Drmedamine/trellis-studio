@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { tr, useLang } from "@/lib/i18n";
 
 // Le composant web <model-viewer> touche à window : chargé dans le navigateur seulement.
 export default function ModelViewer({
@@ -13,6 +14,7 @@ export default function ModelViewer({
   /** Le fichier n'a pas pu être chargé (lien expiré, GLB illisible) ; reçoit l'adresse en cause. */
   onError?: (src: string) => void;
 }) {
+  useLang();
   const [ready, setReady] = useState(false);
   const ref = useRef<HTMLElement>(null);
   // Les dernières valeurs, lues par l'écouteur : il n'est posé qu'une fois.
@@ -45,15 +47,18 @@ export default function ModelViewer({
 
   if (!ready) {
     return (
-      <div className="absolute inset-0 grid place-items-center text-sm text-zinc-500">Chargement de la visionneuse…</div>
+      <div className="absolute inset-0 grid place-items-center text-sm text-zinc-500">{tr("Chargement de la visionneuse…")}</div>
     );
   }
 
   // En position absolue : la hauteur vient du cadre, même quand celui-ci n'a
   // qu'une hauteur minimale (sinon « height: 100% » ne se résout pas).
+  // Toujours de gauche à droite : sa toile est plus large que son cadre, et dans une page arabe elle débordait de
+  // l'autre côté — le modèle sortait de l'image.
   return (
     <model-viewer
       ref={ref}
+      dir="ltr"
       src={src}
       alt={alt}
       camera-controls

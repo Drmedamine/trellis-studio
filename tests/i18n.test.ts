@@ -34,6 +34,21 @@ describe("traductions", () => {
     }
   });
 
+  it("aucune phrase n'est écrite en dur dans un composant : elle resterait en français", () => {
+    // Le nom du site et ceux des modèles ne se traduisent pas.
+    const NOMS = ["Trellis Studio", "TRELLIS.2", "fal.ai"];
+    const bare: string[] = [];
+    for (const file of SOURCES.filter((f) => f.endsWith(".tsx"))) {
+      const src = readFileSync(file, "utf8")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/^\s*\/\/.*$/gm, "")
+        .replace(/<c>.*?<\/c>/g, ""); // du code, au milieu d'une phrase traduite (cf. Rich)
+      for (const m of src.matchAll(/>\s*([^<>{}=;()]*\p{L}{3}[^<>{}=;()]*?)\s*<\//gu)) if (!NOMS.includes(m[1])) bare.push(`${file} : ${m[1]}`);
+      for (const m of src.matchAll(/\b(?:aria-label|title|alt|placeholder)="([^"]*\p{L}{3}[^"]*)"/gu)) bare.push(`${file} : ${m[1]}`);
+    }
+    expect(bare).toEqual([]);
+  });
+
   it("les étapes du buste, nommées hors des composants, sont traduites", () => {
     const steps = [...readFileSync("lib/bust/solidify.ts", "utf8").matchAll(/progress\([^,]+,\s*"([^"]+)"\)/g)].map((m) => m[1]);
     expect(steps.length).toBeGreaterThan(5);

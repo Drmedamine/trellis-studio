@@ -129,6 +129,20 @@ quand le lien de fal.ai a expiré.
 Le STL brut et le buste partagent une seule hauteur, de 20 à 400 mm. Pour le
 buste, c'est la hauteur totale, socle de 4 mm compris.
 
+## Dans 3ddeal
+
+Le site est une des applications de [3ddeal.com](https://3ddeal.com) : `nav.js`
+pose le bouton « 3ddeal » en haut et le pied de page commun. Les deux
+emplacements sont dans `components/NavSlots.tsx`, et React n'y touche pas :
+`nav.js` arrive souvent avant qu'il ait repris la page du serveur, et un enfant
+qu'il ne connaît pas lui faisait jeter la page et la redessiner. Ne pas écrire
+ces emplacements à la main ailleurs (`tests/page.test.tsx`).
+
+Trois langues : français, anglais (`/en`), arabe (`/ar`). Une phrase écrite
+hors de `tr()` resterait en français : `tests/i18n.test.ts` les refuse. La
+visionneuse, elle, se lit toujours de gauche à droite (`dir="ltr"`) : dans une
+page arabe, sa toile débordait de l'autre côté et le modèle sortait de l'image.
+
 ## Licences
 
 Code de ce site : MIT. TRELLIS.2 : MIT (Microsoft). Les images envoyées sont transmises à fal.ai.

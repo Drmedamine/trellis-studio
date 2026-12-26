@@ -4,6 +4,7 @@ import Generator from "@/components/Generator";
 import ThemeToggle from "@/components/ThemeToggle";
 import LangSwitch from "@/components/LangSwitch";
 import { Credits, Lede } from "@/components/Intro";
+import { NavSlot } from "@/components/NavSlots";
 import { accessState, type AccessState } from "@/lib/access";
 import { falConfigured } from "@/lib/fal";
 import LangProvider from "@/components/LangProvider";
@@ -23,7 +24,7 @@ export function HomePage({ lang }: { lang: Lang | null }) {
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 self-end sm:self-auto">
           <LangSwitch />
           <ThemeToggle />
-          <span data-3ddeal-nav="" />
+          <NavSlot />
         </div>
       </header>
       <Suspense fallback={<div className="h-[520px] animate-pulse rounded-2xl bg-zinc-900" />}>
