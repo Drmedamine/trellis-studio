@@ -104,6 +104,7 @@ export const DICT: Record<string, [string, string]> = {
     "النموذج {0} (MIT)، يعمل على {1}. الصور المرسلة تُحال إلى fal.ai.",
   ],
   "Langue": ["Language", "اللغة"],
+  "Chargement de la visionneuse…": ["Loading the viewer…", "جارٍ تحميل العارض…"],
   "Passer en thème clair": ["Switch to light theme", "التبديل إلى الوضع الفاتح"],
   "Passer en thème sombre": ["Switch to dark theme", "التبديل إلى الوضع الداكن"],
   "Thème clair": ["Light theme", "الوضع الفاتح"],
