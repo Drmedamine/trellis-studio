@@ -1,4 +1,4 @@
-// Annonce les nouveautés 3ddeal dans le salon #annonces du Discord « 3D Print Maroc ».
+// Annonce les nouveautés 3ddeal dans le salon #annonces du Discord 3DDEAL.
 //
 // Lancé par .github/workflows/discord.yml, de trois façons :
 // - un envoi sur main : compare le dépôt avant et après — un article de plus dans BLOG (lib/blog/index.ts),
